@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnaFlare | Aprende inglés</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-panel">
+        <div class="brand-mark">A</div>
+        <div>
+          <h1>AnaFlare</h1>
+          <p>Tu app de inglés CEFR</p>
+        </div>
+      </div>
+      <nav class="navbar">
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="lessons">Lecciones</button>
+        <button class="nav-btn" data-section="practice">Practice</button>
+        <button class="nav-btn" data-section="chat">Chat</button>
+        <button class="nav-btn" data-section="rewards">Recompensas</button>
+        <button class="nav-btn" data-section="profile">Perfil</button>
+      </nav>
+    </header>
+
+    <main class="page-content">
+      <section id="welcome" class="page-section welcome-section" data-section="welcome">
+        <div class="welcome-card glass-card">
+          <h2>Bienvenida, Ana</h2>
+          <p>Comienza tu viaje de inglés desde A1 hasta C2. Cada lección, cada práctica y cada logro te llevan más alto.</p>
+          <div class="welcome-actions">
+            <button class="primary-btn" id="startJourney">Empezar</button>
+            <button class="secondary-btn" data-section="profile">Configurar perfil</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboard" class="page-section hidden" data-section="dashboard">
+        <div class="section-header">
+          <div>
+            <h2>Dashboard</h2>
+            <p>Tu progreso personal en inglés</p>
+          </div>
+          <div class="profile-chip">
+            <img id="profileAvatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&q=80" alt="Avatar">
+            <span id="profileDisplayName">Ana</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>XP</span>
+            <strong id="statXp">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Nivel</span>
+            <strong id="statLevel">A1</strong>
+          </div>
+          <div class="stat-card">
+            <span>Lecciones completadas</span>
+            <strong id="statLessons">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Racha</span>
+            <strong id="statStreak">0</strong>
+          </div>
+        </div>
+
+        <div class="progress-panel glass-card">
+          <div class="progress-header">
+            <div>
+              <h3>Ruta de progreso</h3>
+              <p>Tu avión avanza hacia el siguiente nivel.</p>
+            </div>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="runway">
+            <div class="runway-track"></div>
+            <div class="airplane" id="progressPlane">✈️</div>
+          </div>
+        </div>
+
+        <div class="notice-card glass-card">
+          <h3>Consejo del día</h3>
+          <p>Practica 10 minutos con tu voz y usa el chat para recibir correcciones en inglés. ¡Cada esfuerzo cuenta!</p>
+        </div>
+      </section>
+
+      <section id="lessons" class="page-section hidden" data-section="lessons">
+        <div class="section-header">
+          <div>
+            <h2>Lecciones</h2>
+            <p>Elige un nivel y completa ejercicios diseñados para ti.</p>
+          </div>
+          <div class="level-tabs" id="levelTabs"></div>
+        </div>
+
+        <div class="lessons-body">
+          <div class="lessons-list" id="lessonList"></div>
+          <div class="lesson-detail glass-card" id="lessonDetail">
+            <div id="lessonTitleBlock"></div>
+            <div id="lessonQuestionBlock"></div>
+            <div class="lesson-actions" id="lessonActions"></div>
+            <div class="lesson-feedback" id="lessonFeedback"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="practice" class="page-section hidden" data-section="practice">
+        <div class="section-header">
+          <div>
+            <h2>Practice</h2>
+            <p>Habla en voz alta y deja que AnaFlare te escuche.</p>
+          </div>
+          <div class="voice-status" id="voiceStatus">Voz lista</div>
+        </div>
+
+        <div class="glass-card practice-panel">
+          <p class="practice-prompt">Repite esta frase:</p>
+          <div class="practice-sentence" id="practiceSentence">I love learning English with AnaFlare.</div>
+          <div class="practice-controls">
+            <button class="primary-btn" id="speakButton">Escuchar frase</button>
+            <button class="secondary-btn" id="listenButton">Hablar ahora</button>
+            <button class="secondary-btn" id="nextPromptButton">Otra frase</button>
+          </div>
+          <div class="speech-result">
+            <span>Reconocimiento:</span>
+            <p id="speechTranscript">-</p>
+          </div>
+          <div class="speech-feedback" id="speechFeedback">Tu feedback aparecerá aquí.</div>
+        </div>
+      </section>
+
+      <section id="chat" class="page-section hidden" data-section="chat">
+        <div class="section-header">
+          <div>
+            <h2>Chat IA</h2>
+            <p>Habla con tu asistente en inglés y recibe correcciones motivadoras.</p>
+          </div>
+        </div>
+
+        <div class="glass-card chat-panel">
+          <div class="chat-window" id="chatWindow"></div>
+          <div class="chat-input-row">
+            <input id="chatInput" type="text" placeholder="Escribe un mensaje en inglés...">
+            <button class="primary-btn" id="sendChat">Enviar</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile" class="page-section hidden" data-section="profile">
+        <div class="section-header">
+          <div>
+            <h2>Perfil</h2>
+            <p>Personaliza tu nombre y tu avatar para sentir la app como tuya.</p>
+          </div>
+        </div>
+
+        <div class="glass-card profile-panel">
+          <label class="input-label">Nombre</label>
+          <input id="profileName" type="text" placeholder="Ana">
+          <label class="input-label">URL de foto de perfil</label>
+          <input id="profilePhoto" type="text" placeholder="https://...">
+          <div class="profile-buttons">
+            <button class="primary-btn" id="saveProfile">Guardar perfil</button>
+            <button class="secondary-btn" id="resetProfile">Restablecer progreso</button>
+          </div>
+          <div class="profile-preview">
+            <img id="previewAvatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt="Avatar preview">
+            <div>
+              <h3 id="previewName">Ana</h3>
+              <p>Tu progreso y motivación están guardados localmente.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rewards" class="page-section hidden" data-section="rewards">
+        <div class="section-header">
+          <div>
+            <h2>Recompensas</h2>
+            <p>Gana insignias, trofeos y anima tu aprendizaje.</p>
+          </div>
+        </div>
+
+        <div class="badges-grid" id="badgeGrid"></div>
+        <div class="trophies-card glass-card">
+          <h3>Logros actuales</h3>
+          <p id="rewardSummary">No hay logros todavía. Completa tu primera lección para ver el trofeo.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="footer">AnaFlare · Una experiencia de inglés personalizada</footer>
+  <script src="./app.js"></script>
+</body>
+</html>
